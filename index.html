@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+  <meta charset=\"UTF-8\" />
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
+  <title>Survive on a Budget — Classroom Game</title>
+  <link rel=\"stylesheet\" href=\"style.css\" />
+</head>
+<body>
+  <header>
+    <h1>Survive on a Budget — Classroom Game</h1>
+    <p class=\"subtitle\">Facilitator control panel for group draft, trading, scenario shocks & scoring</p>
+  </header>
+
+  <main>
+    <section id=\"setup\" class=\"card\">
+      <h2>Setup</h2>
+      <div class=\"grid\">
+        <label>Number of groups
+          <input id=\"numGroups\" type=\"number\" min=\"2\" max=\"12\" value=\"6\" />
+        </label>
+        <label>Budget per group (TOKENS)
+          <input id=\"budget\" type=\"number\" min=\"1\" value=\"15\" />
+        </label>
+        <label>Draft order
+          <select id=\"draftOrder\">
+            <option value=\"random\">Randomise now</option>
+            <option value=\"sequential\">1→N repeat</option>
+            <option value=\"snake\">Snake draft</option>
+          </select>
+        </label>
+      </div>
+      <div class=\"items-editor\">
+        <h3>Items catalogue (edit if needed)</h3>
+        <table id=\"itemsTable\">
+          <thead>
+            <tr>
+              <th>Item</th><th>Cost</th><th>Stock</th><th>Base points</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button id=\"addItemBtn\" class=\"secondary\">+ Add item</button>
+      </div>
+      <div class=\"actions\">
+        <button id=\"initBtn\" class=\"primary\">Start Game</button>
+        <button id=\"resetAllBtn\" class=\"danger\">Reset All</button>
+        <button id=\"saveConfigBtn\" class=\"secondary\">Save setup</button>
+        <button id=\"loadConfigBtn\" class=\"secondary\">Load setup</button>
+      </div>
+      <details>
+        <summary>Tips</summary>
+        <ul>
+          <li>Default settings match the PPT rules (budget 15, limited stock, single-item draft).</li>
+          <li>You can rename groups after starting; click their name in the scoreboard.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id=\"draft\" class=\"card hidden\">
+      <h2>Stage 2: Draft (One item per turn)</h2>
+      <div class=\"grid\">
+        <div>
+          <p><strong>Current turn:</strong> <span id=\"currentGroupName\"></span></p>
+          <div id=\"draftOrderDisplay\"></div>
+          <div class=\"actions\">
+            <button id=\"nextTurnBtn\">Skip / Next turn</button>
+            <button id=\"undoBtn\" class=\"secondary\">Undo</button>
+          </div>
+        </div>
+        <div>
+          <label>Draft mode
+            <select id=\"draftMode\">
+              <option value=\"sequential\">Sequential (1→N)</option>
+              <option value=\"snake\">Snake</option>
+            </select>
+          </label>
+          <label>Per-pick cost enforcement
+            <select id=\"costEnforcement\">
+              <option value=\"strict\">Strict (must afford)</option>
+              <option value=\"allowNegative\">Allow negative (not recommended)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class=\"catalogue\" id=\"catalogue\"></div>
+      <p class=\"note\">Pick exactly one item per turn while stock lasts. Tokens and stock update live.</p>
+    </section>
+
+    <section id=\"trading\" class=\"card hidden\">
+      <h2>Stage 3A–3D: Trading & Scenario Shocks</h2>
+      <div class=\"grid\">
+        <div>
+          <h3>Propose a trade</h3>
+          <div class=\"trade-panel\">
+            <div>
+              <label>From Group
+                <select id=\"tradeFrom\"></select>
+              </label>
+              <label>Item & qty
+                <select id=\"tradeFromItem\"></select>
+                <input id=\"tradeFromQty\" type=\"number\" min=\"1\" value=\"1\" />
+              </label>
+            </div>
+            <div>
+              <label>To Group
+                <select id=\"tradeTo\"></select>
+              </label>
+              <label>Item & qty
+                <select id=\"tradeToItem\"></select>
+                <input id=\"tradeToQty\" type=\"number\" min=\"0\" value=\"0\" />
+              </label>
+            </div>
+          </div>
+          <div class=\"actions\">
+            <button id=\"executeTradeBtn\">Execute trade</button>
+          </div>
+          <p class=\"note\">No new tokens/items may be created. Trades must be mutually agreed by students.</p>
+        </div>
+        <div>
+          <h3>Scenario shocks</h3>
+          <div class=\"scenario-list\">
+            <button class=\"scenario\" data-scenario=\"B\">B: Landslide (First Aid Kit +3)</button>
+            <button class=\"scenario\" data-scenario=\"C\">C: Unpredictable weather (Blanket +3)</button>
+            <button class=\"scenario\" data-scenario=\"D\">D: Isolation (Phone or Entertainment +2)</button>
+          </div>
+          <p class=\"note\">Apply scenarios anytime. Bonuses stack and are shown in the scoreboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id=\"scoreboard\" class=\"card hidden\">
+      <h2>Live Scoreboard</h2>
+      <div class=\"actions\">
+        <button id=\"toggleProjectorBtn\" class=\"secondary\">Open projector view</button>
+        <button id=\"exportCsvBtn\" class=\"secondary\">Export CSV</button>
+        <button id=\"saveStateBtn\" class=\"secondary\">Save state</button>
+        <button id=\"loadStateBtn\" class=\"secondary\">Load state</button>
+      </div>
+      <table id=\"scoreTable\">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Group</th>
+            <th>Tokens left</th>
+            <th>Items</th>
+            <th>Base points</th>
+            <th>Bonus points</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <small>
+      Built for classroom use. Data stays in your browser (localStorage). You can export/import JSON anytime.
+    </small>
+  </footer>
+
+  <script src=\"app.js\"></script>
+</body>
+</html>
